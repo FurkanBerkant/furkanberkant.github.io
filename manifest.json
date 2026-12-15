@@ -1,12 +1,12 @@
 {
   "short_name": "Berkant",
-  "name": "Berkant Kubat — Software Engineer",
+  "name": "Berkant Kubat — Java Backend Developer",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#0c0b09",
-  "background_color": "#0c0b09",
+  "theme_color": "#051715",
+  "background_color": "#051715",
   "icons": [
     {
       "src": "/brand-mark.svg",

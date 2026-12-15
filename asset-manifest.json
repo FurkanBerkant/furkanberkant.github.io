@@ -1,15 +1,18 @@
 {
   "files": {
-    "main.css": "/static/css/main.b8bf75ff.css",
-    "main.js": "/static/js/main.1ad7bc0b.js",
-    "static/media/Montserrat-Regular.ttf": "/static/media/Montserrat-Regular.3cd786652b8a2e9d41f2.ttf",
+    "main.css": "/static/css/main.072fbef1.css",
+    "main.js": "/static/js/main.10b3f7be.js",
     "static/media/Agustina.woff": "/static/media/Agustina.eb0c59dda4cc308cba96.woff",
+    "static/media/GeistMono-Variable.woff2": "/static/media/GeistMono-Variable.c7276311549d58e90444.woff2",
+    "static/media/Geist-Variable.woff2": "/static/media/Geist-Variable.6ca0b6957350d0b8957c.woff2",
+    "static/media/instrument-serif-latin-400-italic.woff2": "/static/media/instrument-serif-latin-400-italic.6804771de1c805a5bc75.woff2",
+    "static/media/instrument-serif-latin-400-normal.woff2": "/static/media/instrument-serif-latin-400-normal.3134e59245730678fd73.woff2",
     "index.html": "/index.html",
-    "main.b8bf75ff.css.map": "/static/css/main.b8bf75ff.css.map",
-    "main.1ad7bc0b.js.map": "/static/js/main.1ad7bc0b.js.map"
+    "main.072fbef1.css.map": "/static/css/main.072fbef1.css.map",
+    "main.10b3f7be.js.map": "/static/js/main.10b3f7be.js.map"
   },
   "entrypoints": [
-    "static/css/main.b8bf75ff.css",
-    "static/js/main.1ad7bc0b.js"
+    "static/css/main.072fbef1.css",
+    "static/js/main.10b3f7be.js"
   ]
 }
