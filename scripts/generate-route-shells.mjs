@@ -121,3 +121,11 @@ const notFoundHtml = withMetadata(sourceHtml, {
 });
 
 await writeFile(resolve(buildDirectory, "404.html"), notFoundHtml, "utf8");
+
+// Start only the matching plate set on the home route, before React loads.
+const condition = "(max-width: 720px) and (max-resolution: 3dppx)";
+const hints = [0,1,2].map(i =>
+  `<link rel="preload" as="image" href="/images/stack/compact-${i}.webp" media="${condition}">`+
+  `<link rel="preload" as="image" href="/images/stack/petrol-${i}.webp" media="not all and ${condition}">`
+).join("");
+await writeFile(indexPath,sourceHtml.replace("</head>",hints+"</head>"),"utf8");

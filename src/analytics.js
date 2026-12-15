@@ -1,12 +1,9 @@
 export const GA_MEASUREMENT_ID = "G-YVSBQF8B6K";
 
-const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "::1"]);
-
 export const shouldEnableAnalytics = ({nodeEnv, hostname, protocol}) =>
   nodeEnv === "production" &&
   protocol === "https:" &&
-  !LOCAL_HOSTNAMES.has(hostname) &&
-  !hostname.endsWith(".local");
+  ["furkanberkant.github.io", "berkantkubat.is-a.dev"].includes(hostname);
 
 export const initAnalytics = () => {
   if (

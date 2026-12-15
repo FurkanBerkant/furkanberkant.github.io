@@ -1,0 +1,63 @@
+.portfolio-site--home {
+  --mono: ui-monospace, Consolas, monospace;
+}
+.project-checks {
+  grid-column: 1;
+  margin: 18px 0 0;
+  border-block: 1px solid var(--line-strong);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 520;
+    padding: 13px 0;
+    line-height: 1.5;
+  }
+  p {
+    margin: 0 0 5px;
+    text-wrap: pretty;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 8px;
+    color: var(--ink);
+    margin: 0 18px 7px 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+.portfolio-site--route :is(a, button, summary, [tabindex]) {
+  scroll-margin-top: calc(var(--bar) + 18px);
+}
+.portfolio-site .language-switch button {
+  min-width: 31px;
+  min-height: 40px;
+}
+.portfolio-site .project-chapter__links a {
+  min-height: 34px;
+}
+.portfolio-site .tool-list button {
+  scroll-margin-bottom: 120px;
+}
+@media (pointer: coarse) {
+  .portfolio-site .project-chapter__links a {
+    min-height: 44px;
+  }
+  .portfolio-site .project-chapter__links {
+    row-gap: 4px;
+  }
+}
+@media (forced-colors: active) {
+  .portfolio-site [aria-pressed="true"],
+  .portfolio-site [aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  .portfolio-site .assembly:has(.stack-entry:focus-visible) {
+    outline: 2px solid Highlight;
+  }
+}

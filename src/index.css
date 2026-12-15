@@ -1,7 +1,6 @@
 html {
-  min-width: 320px;
   min-height: 100%;
-  background-color: #0c0b09;
+  background-color: #10100f;
   color-scheme: dark;
   transition: background-color 220ms ease;
   -webkit-font-smoothing: antialiased;
@@ -9,23 +8,22 @@ html {
 }
 
 html[data-theme="dark"] {
-  background-color: #0c0b09;
+  background-color: #10100f;
   color-scheme: dark;
 }
 
 html[data-theme="light"] {
-  background-color: #f3ecdc;
+  background-color: #f8f7f4;
   color-scheme: light;
 }
 
 html[data-theme="cyber"] {
-  background-color: #02070b;
+  background-color: #100e1a;
   color-scheme: dark;
 }
 
 body,
 #root {
-  min-width: 320px;
   min-height: 100%;
 }
 

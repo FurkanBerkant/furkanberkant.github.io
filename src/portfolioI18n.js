@@ -1,3 +1,4 @@
+import {isLocalPreview} from "./previewMode";
 export const LANGUAGE_STORAGE_KEY = "berkant-portfolio-language";
 
 export const uiCopy = {
@@ -5,9 +6,9 @@ export const uiCopy = {
     meta: {
       routes: {
         "/": {
-          title: "Berkant Kubat — Software Engineer",
+          title: "Berkant Kubat — Java Backend Developer",
           description:
-            "Berkant Kubat is a software engineer focused on backend systems, data flows and reliable software."
+            "Berkant Kubat, Java backend developer. Spring Boot services for connected vehicles, REST API performance and personal projects."
         },
         "/technologies": {
           title: "Technologies — Berkant Kubat",
@@ -17,12 +18,12 @@ export const uiCopy = {
         "/projects": {
           title: "Projects — Berkant Kubat",
           description:
-            "Selected software projects by Berkant Kubat, presented with their real media, architecture and source links."
+            "Java projects by Berkant Kubat, including ReelShelf, Fund Search and Randevio, with design decisions and source code."
         },
         "/experience": {
           title: "Experience — Berkant Kubat",
           description:
-            "Berkant Kubat's professional software engineering experience and factual contributions to production systems."
+            "Berkant Kubat’s professional software engineering experience at Comodif and Otoparcasan."
         },
         "/about": {
           title: "About — Berkant Kubat",
@@ -47,12 +48,10 @@ export const uiCopy = {
     },
     theme: {
       label: "Theme",
-      warmDark: "Warm dark",
-      warmDarkAria: "Use warm dark theme",
-      paperLight: "Paper light",
-      paperLightAria: "Use paper light theme",
-      cyber: "Cyber",
-      cyberAria: "Use cyber theme"
+      warmDark: "Dark",
+      warmDarkAria: "Use dark theme",
+      paperLight: "Light",
+      paperLightAria: "Use light theme"
     },
     skipLink: "Skip to content",
     primaryNavigationLabel: "Primary navigation",
@@ -67,118 +66,116 @@ export const uiCopy = {
     },
     resume: "Résumé",
     home: {
-      command: "$ whoami",
-      handle: "/berkant.dev_",
-      profileLinksLabel: "Public profiles"
+      profileLinksLabel: "Public profiles",
+      status: "Open to work",
+      role: "Java Backend Developer",
+      workLink: "Work history",
+      intro:
+        "I build APIs with Java and Spring Boot. At Comodif, I worked on vehicle tracking services for AracımCepte.",
+      cta: "View projects",
+      stackTitle: "Explore the layers",
+      stackList: "Core technologies",
+      layers: [
+        {
+          label: "Services",
+          title: "Java & Spring Boot",
+          body: "I built REST endpoints for connected vehicles. To speed up one endpoint, I loaded independent data in parallel and cached repeated reads."
+        },
+        {
+          label: "Events",
+          title: "Processing vehicle data",
+          body: "I worked on an existing telemetry service. I wrote handlers to persist vehicle data and set up alerts for delays in processing."
+        },
+        {
+          label: "Storage",
+          title: "Cassandra & PostgreSQL",
+          body: "I wrote handlers to store vehicle telemetry in Cassandra and tuned PostgreSQL queries for a REST API."
+        }
+      ],
+      more: "View all projects",
+      notes: "Selected projects",
+      work: "Work experience",
+      history: "View experience",
+      contact: "Get in touch",
+      download: "Download résumé (PDF)",
+      copy: "Copy email address",
+      copied: "Email copied",
+      select: "Select the address to copy it",
+      layerPrev: "Previous layer",
+      layerNext: "Next layer"
     },
     technologies: {
       route: "/technologies",
-      kicker: "Technology index / 17",
+      kicker: "03   /   Toolkit",
       title: "Technologies",
-      intro:
-        "The tools behind my production systems, independent projects and delivery workflows.",
-      explorerLabel: "Interactive technology explorer",
-      explorerTitle: "My engineering stack",
-      explorerHint: "Choose a layer, then inspect the work behind each tool",
-      mobileSwipeHint: "Swipe → stack · robot · proof",
-      chooseGroup: "Technology groups",
-      groupsLabel: "groups",
-      toolsLabel: "technologies",
-      selectedTechnology: "Selected technology",
-      groupTechnologies: "Technologies in the selected group",
-      sceneHint: "Drag to rotate the stack",
-      hologramGroupsTitle: "Stack / system layers",
-      hologramGroupsHint: "Start with the kind of work you want to inspect",
-      hologramTechnologiesHint:
-        "Choose a tool. The robot presents it while the evidence panel shows where I used it.",
-      sceneFallback:
-        "The 3D guide could not load. The stack explorer and usage evidence are still available.",
-      projectionFallback:
-        "Palm projection is unavailable, but the selected tool remains visible in the evidence panel.",
-      guideLabel: "Portfolio evidence",
-      guideStatus: {
-        loading: "Synchronizing",
-        ready: "Online",
-        unavailable: "Interface only"
-      },
-      guideGroupsStep: "Step 01 / choose a work layer",
-      guideTechnologyStep: "Selected tool / real use",
-      guideGroupsTitle: "Trace the stack I shipped",
-      guideGroupsBody:
-        "Choose a work layer to trace the tools I used across production systems, shipped projects and delivery workflows. The robot keeps following your cursor, then presents your selection in its palm.",
-      guideContextLabel: "Work signals",
-      guideStart: "Open my stack",
-      backToGroups: "All system layers",
-      previousTechnology: "Show previous technology",
-      nextTechnology: "Show next technology",
-      cursorFollowLabel: "Cursor tracking",
-      cursorFollowActive: "Active",
-      palmProjectionLabel: "Palm projection",
-      palmProjectionActive: "Holding selection",
-      palmProjectionStandby: "Waiting for selection",
-      groups: {
-        build: "Backend",
-        move: "Messaging / Data",
-        ship: "Infrastructure / Delivery",
-        see: "Observability"
-      }
+      intro: "Spin the dial or pick a tool below to see where I used it.",
+      toolkit: "Additional tools",
+      explorerLabel: "Interactive technology explorer"
     },
     projects: {
       route: "/projects",
-      kicker: "Project index / 03",
+      kicker: "02   /   Work",
       title: "Selected Projects",
-      intro:
-        "Personal and independent software projects shown through their real interfaces, architecture and source.",
+      intro: "Java services, personal tools and web projects.",
       archiveLabel: "Project index",
       mediaLabel: "Project media",
-      detailsLabel: "Project notes",
+      detailsLabel: "Overview",
       technologyLabel: "Technologies used",
       sourceLabel: "Sources",
-      proofLabel: "Implementation note",
+      proofLabel: "Design decision",
       architectureLabel: "Architecture flow",
       pauseMotion: "Pause ReelShelf motion preview",
       playMotion: "Play ReelShelf motion preview",
       pauseLabel: "Pause",
       playLabel: "Play",
-      allProjects: "All public repositories"
+      allProjects: "More on GitHub",
+      openPreview: "Enlarge image"
     },
     experience: {
       route: "/experience",
-      kicker: "Work log / 2021—2026",
+      kicker: "01   /   Work history",
       title: "Experience",
-      intro: "Professional roles, systems and contributions.",
+      intro:
+        "My work spans connected vehicles at Comodif and e-commerce integrations at Otoparcasan.",
       timelineLabel: "Professional timeline",
-      contributionLabel: "Contributions",
-      technologyLabel: "Technologies in the work",
-      productsLabel: "Product context",
-      externalProduct: "Official product page"
+      contributionLabel: "My work",
+      technologyLabel: "Technologies",
+      productsLabel: "Products I supported",
+      externalProduct: "Google Play"
     },
     about: {
       route: "/about",
-      kicker: "Personal notes",
+      kicker: "04   /   Profile",
       title: "About",
-      intro: "Software engineer focused on backend systems, based in Samsun.",
-      storyLabel: "Background",
+
+      intro: "I’m Berkant. I build backend services with Java and Spring Boot.",
+      storyLabel: "My story",
       signatureLabel: "Handwritten Berkant signature",
       locationLabel: "Location",
       educationLabel: "Education",
       story: [
-        "I'm Berkant. I studied Statistics and Computer Science, and today most of my professional work is on production backend systems—mainly Java, Spring and Kafka, together with the data, deployment and observability work behind them.",
-        "Lately, I've also been exploring how AI is changing the way software gets made. I enjoy trying new tools, thinking about product design, interfaces and motion, and learning by turning ideas into working things."
-      ]
+        "I spent two years and four months building vehicle tracking services at Comodif. I wrote code to read vehicle data from Kafka and store it in Cassandra.",
+        "I wanted to put the films I watched and the books I read on the same shelf. That’s how I started",
+        "."
+      ],
+      skyLabel: "Samsun coast",
+      skyModes: ["Day", "Local time", "Night"],
+      now: "Currently exploring",
+      interests: ["System design", "AWS", "Interface design"],
+      courses: "Selected courses"
     },
     contact: {
       route: "/contact",
-      kicker: "Personal directory",
+      kicker: "05   /   Contact",
       title: "Contact",
-      intro: "Email, public profiles, résumé and location.",
+      intro: "I’m open to Java backend roles in Türkiye.",
       directoryLabel: "Contact directory",
       emailLabel: "Email",
       githubLabel: "GitHub",
       linkedinLabel: "LinkedIn",
       resumeLabel: "Résumé",
       locationLabel: "Location",
-      preferred: "Preferred contact: email"
+      preferred: "Email works best"
     },
     notFound: {
       code: "404 / route.not_found",
@@ -187,7 +184,7 @@ export const uiCopy = {
       action: "Return to index"
     },
     footer: {
-      note: "Personal developer notebook",
+      note: "Samsun, Türkiye",
       backToTop: "Back to top ↑"
     },
     aria: {
@@ -196,15 +193,17 @@ export const uiCopy = {
       technologyIcon: " technology icon",
       projectArchitecture: " architecture flow",
       dockSymbol: "Route symbol"
-    }
+    },
+    menu: "Menu",
+    close: "Close"
   },
   tr: {
     meta: {
       routes: {
         "/": {
-          title: "Berkant Kubat — Yazılım Mühendisi",
+          title: "Berkant Kubat — Java Backend Developer",
           description:
-            "Berkant Kubat; backend sistemleri, veri akışları ve güvenilir yazılımlar üzerinde çalışan bir yazılım mühendisidir."
+            "Berkant Kubat’ın Java ve Spring Boot ile geliştirdiği araç takip servisleri, REST API çalışmaları ve kişisel projeleri."
         },
         "/technologies": {
           title: "Teknolojiler — Berkant Kubat",
@@ -214,12 +213,12 @@ export const uiCopy = {
         "/projects": {
           title: "Projeler — Berkant Kubat",
           description:
-            "Berkant Kubat'ın gerçek medya, mimari ve kaynak bağlantılarıyla sunulan seçili yazılım projeleri."
+            "ReelShelf, Fund Search ve Randevio başta olmak üzere projelerim, teknik kararlarım ve kaynak kodları."
         },
         "/experience": {
           title: "Deneyim — Berkant Kubat",
           description:
-            "Berkant Kubat'ın profesyonel yazılım mühendisliği deneyimi ve üretim sistemlerine somut katkıları."
+            "Comodif’te araç telemetrisi ve Otoparcasan’da e-ticaret entegrasyonu üzerine yaptığım çalışmalar."
         },
         "/about": {
           title: "Hakkımda — Berkant Kubat",
@@ -243,12 +242,10 @@ export const uiCopy = {
     },
     theme: {
       label: "Tema",
-      warmDark: "Sıcak koyu",
-      warmDarkAria: "Sıcak koyu temayı kullan",
-      paperLight: "Kâğıt açık",
-      paperLightAria: "Kâğıt açık temayı kullan",
-      cyber: "Siber",
-      cyberAria: "Siber temayı kullan"
+      warmDark: "Koyu",
+      warmDarkAria: "Koyu temayı kullan",
+      paperLight: "Açık",
+      paperLightAria: "Açık temayı kullan"
     },
     skipLink: "İçeriğe geç",
     primaryNavigationLabel: "Ana navigasyon",
@@ -261,131 +258,129 @@ export const uiCopy = {
       about: "Hakkımda",
       contact: "İletişim"
     },
-    resume: "CV",
+    resume: "Özgeçmiş",
     home: {
-      command: "$ whoami",
-      handle: "/berkant.dev_",
-      profileLinksLabel: "Herkese açık profiller"
+      profileLinksLabel: "Herkese açık profiller",
+      status: "İş görüşmelerine açığım",
+      role: "Java Backend Developer",
+      workLink: "İş geçmişi",
+      intro:
+        "Java ve Spring Boot ile API geliştiriyorum. Comodif’te AracımCepte’nin araç takip servisleri üzerinde çalıştım.",
+      cta: "Projeleri gör",
+      stackTitle: "Katmanları incele",
+      stackList: "Kullandığım teknolojiler",
+      layers: [
+        {
+          label: "Servisler",
+          title: "Java & Spring Boot",
+          body: "Bağlantılı araçlar için REST servisleri geliştirdim. Bir uç noktayı hızlandırmak için bağımsız verileri paralel yükledim ve sık okunan verileri önbelleğe aldım."
+        },
+        {
+          label: "Olaylar",
+          title: "Araç verilerinin işlenmesi",
+          body: "Mevcut telemetri servisinde araç verilerini kaydeden bileşenler geliştirdim. Veriler geç işlendiğinde ekibe haber veren uyarılar kurdum."
+        },
+        {
+          label: "Depolama",
+          title: "Cassandra & PostgreSQL",
+          body: "Araç verilerini Cassandra’ya kaydeden işleyiciler yazdım. REST API’nin kullandığı PostgreSQL sorgularını iyileştirdim."
+        }
+      ],
+      more: "Tüm projeler",
+      notes: "Seçili projeler",
+      work: "İş deneyimi",
+      history: "Deneyimi incele",
+      contact: "İletişime geç",
+      download: "Özgeçmişi indir (PDF)",
+      copy: "E-posta adresini kopyala",
+      copied: "E-posta kopyalandı",
+      select: "Kopyalamak için adresi seç",
+      layerPrev: "Önceki katman",
+      layerNext: "Sonraki katman"
     },
     technologies: {
       route: "/technologies",
-      kicker: "Teknoloji dizini / 17",
+      kicker: "03   /   Araçlar",
       title: "Teknolojiler",
       intro:
-        "Üretim sistemlerimin, bağımsız projelerimin ve dağıtım akışlarımın arkasındaki araçlar.",
-      explorerLabel: "Etkileşimli teknoloji gezgini",
-      explorerTitle: "Mühendislik stack'im",
-      explorerHint:
-        "Bir katman seç, ardından her aracın arkasındaki işi incele",
-      mobileSwipeHint: "Kaydır → stack · robot · kanıt",
-      chooseGroup: "Teknoloji grupları",
-      groupsLabel: "grup",
-      toolsLabel: "teknoloji",
-      selectedTechnology: "Seçili teknoloji",
-      groupTechnologies: "Seçili gruptaki teknolojiler",
-      sceneHint: "Yığını döndürmek için sürükle",
-      hologramGroupsTitle: "Stack / sistem katmanları",
-      hologramGroupsHint: "İncelemek istediğin çalışma türüyle başla",
-      hologramTechnologiesHint:
-        "Bir araç seç. Robot onu sunarken kanıt paneli nerede kullandığımı göstersin.",
-      sceneFallback:
-        "3B rehber yüklenemedi. Stack gezgini ve kullanım kanıtları çalışmaya devam ediyor.",
-      projectionFallback:
-        "Avuç projeksiyonu kullanılamıyor; seçili araç kanıt panelinde görünmeye devam ediyor.",
-      guideLabel: "Portföy kanıtı",
-      guideStatus: {
-        loading: "Eşitleniyor",
-        ready: "Çevrimiçi",
-        unavailable: "Yalnız arayüz"
-      },
-      guideGroupsStep: "Adım 01 / çalışma katmanı seç",
-      guideTechnologyStep: "Seçili araç / gerçek kullanım",
-      guideGroupsTitle: "Yayına aldığım stack'i izle",
-      guideGroupsBody:
-        "Üretim sistemlerimde, yayınladığım projelerde ve dağıtım akışlarında kullandığım araçları izlemek için bir çalışma katmanı seç. Robot imlecini takip etmeyi sürdürür, ardından seçimini avucunda sunar.",
-      guideContextLabel: "Çalışma izleri",
-      guideStart: "Stack'imi aç",
-      backToGroups: "Tüm sistem katmanları",
-      previousTechnology: "Önceki teknolojiyi göster",
-      nextTechnology: "Sonraki teknolojiyi göster",
-      cursorFollowLabel: "İmleç takibi",
-      cursorFollowActive: "Aktif",
-      palmProjectionLabel: "Avuç projeksiyonu",
-      palmProjectionActive: "Seçimi sunuyor",
-      palmProjectionStandby: "Seçim bekliyor",
-      groups: {
-        build: "Backend",
-        move: "Mesajlaşma / Veri",
-        ship: "Altyapı / Dağıtım",
-        see: "Gözlemlenebilirlik"
-      }
+        "Kadranı çevir veya listeden bir araç seç. Nerede kullandığımı gör.",
+      toolkit: "Diğer araçlar",
+      explorerLabel: "Teknoloji kategorileri"
     },
     projects: {
       route: "/projects",
-      kicker: "Proje dizini / 03",
+      kicker: "02   /   Portföy",
       title: "Seçili projeler",
-      intro:
-        "Gerçek arayüzleri, mimarileri ve kaynakları üzerinden gösterilen kişisel ve bağımsız yazılım projeleri.",
+      intro: "Java servisleri, kişisel araçlar ve web projeleri.",
       archiveLabel: "Proje dizini",
       mediaLabel: "Proje medyası",
-      detailsLabel: "Proje notları",
+      detailsLabel: "Genel bakış",
       technologyLabel: "Kullanılan teknolojiler",
       sourceLabel: "Kaynaklar",
-      proofLabel: "Uygulama notu",
+      proofLabel: "Teknik karar",
       architectureLabel: "Mimari akış",
       pauseMotion: "ReelShelf hareketli önizlemesini durdur",
       playMotion: "ReelShelf hareketli önizlemesini oynat",
       pauseLabel: "Durdur",
       playLabel: "Oynat",
-      allProjects: "Tüm açık repolar"
+      allProjects: "GitHub’daki diğer projeler",
+      openPreview: "Görseli büyüt"
     },
     experience: {
       route: "/experience",
-      kicker: "Çalışma günlüğü / 2021—2026",
+      kicker: "01   /   İş geçmişi",
       title: "Deneyim",
-      intro: "Profesyonel roller, sistemler ve katkılar.",
+      intro:
+        "Comodif’te bağlantılı araç servisleri, Otoparcasan’da e-ticaret entegrasyonları geliştirdim.",
       timelineLabel: "Profesyonel zaman çizelgesi",
-      contributionLabel: "Katkılar",
-      technologyLabel: "İşte kullanılan teknolojiler",
-      productsLabel: "Ürün bağlamı",
-      externalProduct: "Resmî ürün sayfası"
+      contributionLabel: "Yaptığım çalışmalar",
+      technologyLabel: "Teknolojiler",
+      productsLabel: "Destek verdiğim ürünler",
+      externalProduct: "Google Play"
     },
     about: {
       route: "/about",
-      kicker: "Kişisel notlar",
+      kicker: "04   /   Profil",
       title: "Hakkımda",
+
       intro:
-        "Samsun'da yaşayan, backend sistemlerine odaklanan yazılım mühendisi.",
-      storyLabel: "Geçmiş",
+        "Ben Berkant. Java ve Spring Boot ile backend servisleri geliştiriyorum.",
+      storyLabel: "Hikâyem",
       signatureLabel: "El yazısıyla Berkant imzası",
       locationLabel: "Konum",
       educationLabel: "Eğitim",
       story: [
-        "Ben Berkant. İstatistik ve Bilgisayar Bilimleri okudum. Son birkaç yıldır ağırlıklı olarak üretim ortamındaki backend sistemleri üzerinde çalışıyorum; Java, Spring ve Kafka'nın yanı sıra veri, dağıtım ve gözlemlenebilirlik tarafıyla da ilgileniyorum.",
-        "Son zamanlarda yapay zekânın yazılım üretme biçimini nasıl değiştirdiğini araştırıyorum. Yeni araçları denemekten; ürün tasarımı, arayüzler ve hareket üzerine düşünmekten; fikirleri çalışır hâle getirerek öğrenmekten keyif alıyorum."
-      ]
+        "Comodif’te iki yıl dört ay araç takip servisleri geliştirdim. Kafka’dan gelen araç verilerini Cassandra’ya kaydeden bileşenler yazdım.",
+        "İzlediğim filmlerle okuduğum kitapları aynı rafta görmek istedim.",
+        " böyle başladı."
+      ],
+      skyLabel: "Samsun kıyısı",
+      skyModes: ["Gündüz", "Şimdi", "Gece"],
+      now: "Şu sıralar",
+      interests: ["Sistem tasarımı", "AWS", "Arayüz tasarımı"],
+      courses: "Seçili eğitimler"
     },
     contact: {
       route: "/contact",
-      kicker: "Kişisel dizin",
+      kicker: "05   /   Bağlantılar",
       title: "İletişim",
-      intro: "E-posta, herkese açık profiller, CV ve konum.",
+      intro: "Türkiye’de Java backend pozisyonlarına açığım.",
       directoryLabel: "İletişim dizini",
       emailLabel: "E-posta",
       githubLabel: "GitHub",
       linkedinLabel: "LinkedIn",
       resumeLabel: "CV",
       locationLabel: "Konum",
-      preferred: "Öncelikli iletişim: e-posta"
+      preferred: "Bana e-posta ile ulaşabilirsiniz"
     },
     notFound: {
       code: "404 / rota.bulunamadi",
-      title: "Bu rota mevcut değil.",
+      title: "Bu sayfa bulunamadı.",
       copy: "Adres değişmiş veya sayfa artık kullanılamıyor olabilir.",
-      action: "Dizine dön"
+      action: "Ana sayfaya dön"
     },
     footer: {
-      note: "Kişisel geliştirici defteri",
+      note: "Samsun, Türkiye",
       backToTop: "Yukarı dön ↑"
     },
     aria: {
@@ -394,7 +389,9 @@ export const uiCopy = {
       technologyIcon: " teknoloji ikonu",
       projectArchitecture: " mimari akışı",
       dockSymbol: "Rota sembolü"
-    }
+    },
+    menu: "Menü",
+    close: "Kapat"
   }
 };
 
@@ -419,8 +416,9 @@ export const getInitialLanguage = () => {
     // Storage may be unavailable in privacy-focused browser contexts.
   }
 
-  const deviceLanguage =
-    window.navigator?.languages?.[0] || window.navigator?.language;
+  const deviceLanguage = isLocalPreview
+    ? "tr"
+    : window.navigator?.languages?.[0] || window.navigator?.language;
 
   return resolveInitialLanguage(savedLanguage, deviceLanguage);
 };

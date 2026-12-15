@@ -15,64 +15,65 @@ export const engineeringFocusTr = [
   },
   {
     value: "OPS",
-    label: "Bulut tabanlı dağıtım",
-    detail: "Docker, Kubernetes, Helm, ArgoCD ve gözlemlenebilirlik"
+    label: "Dağıtım ve izleme",
+    detail: "Docker, Kubernetes, Helm, Argo CD ve gözlemlenebilirlik"
   }
 ];
 
 export const technologyEvidenceTr = {
-  java: "Üretim backend servislerini ve ReelShelf API'sini Java ile geliştirdim.",
+  java: "Comodif’te araç takip servisleri geliştirdim. ReelShelf’te Java 17, Fund Search’te Java 21 kullandım.",
   spring:
-    "Üretim mikroservislerinde ve ReelShelf'in kimlik doğrulamalı API'sinde kullandım.",
+    "Comodif’te Spring Boot ile REST API’leri geliştirdim. Veriye erişmek ve işlemleri yönetmek için JPA ve Hibernate kullandım.",
   python:
-    "Bir e-ticaret operasyonunun XML, stok ve raporlama akışlarını otomatikleştirdim.",
-  grpc: "Java ve Spring sistemleriyle birlikte backend servis iletişiminde kullandım.",
+    "Otoparcasan’da XML üzerinden ürün ve sipariş verilerini aktardım. Excel’de elle hazırlanan stok ve satış raporlarını otomatikleştirdim.",
+  grpc: "Java ve Spring tabanlı servislerin birbiriyle iletişiminde gRPC ve Protobuf kullandım.",
   kafka:
-    "60 binin üzerinde bağlantılı cihaz için telemetri akışları tasarladım.",
+    "Comodif’in mevcut telemetri akışında araç verilerini Kafka’ya gönderen ve bu verileri okuyan bileşenler geliştirdim.",
   postgresql:
-    "Kritik API'lerde %50'den fazla p95 iyileşmesinin parçası olarak sorguları optimize ettim.",
-  cassandra: "Yüksek hacimli bağlantılı araç telemetrisini depolayıp işlettim.",
+    "Comodif’te bir REST servisinin sorgularını hızlandırdım. ReelShelf’te film ve kitap koleksiyonlarını PostgreSQL’de sakladım.",
+  cassandra:
+    "Kafka’dan okunan araç verilerini Cassandra’ya kaydeden özel işleyiciler geliştirdim.",
   redis:
-    "Kritik API p95 gecikmesini %50'den fazla azaltmak için Redis ve Caffeine önbelleklerini birleştirdim.",
-  sqlserver: "Operasyonel veri erişimi ve raporlama odaklı işlerde kullandım.",
-  liquibase:
-    "İşlemsel ve telemetri depolarıyla birlikte üretim şemalarını sürümledim.",
+    "Aynı verileri tekrar tekrar sorgulamamak için bir REST servisinde Redis ve Caffeine kullandım.",
+  liquibase: "Veritabanı şemasındaki değişiklikleri Liquibase ile sürümledim.",
   docker:
-    "Tekrarlanabilir üretim dağıtımları için mikroservisleri konteynerleştirdim.",
-  kubernetes: "Mikroservisleri Kubernetes üzerinde işlettim ve yayına aldım.",
-  helm: "Tekrarlanabilir Kubernetes yayınlarını Helm ile paketledim.",
-  argocd: "Üretim dağıtımlarını ArgoCD GitOps akışlarıyla yönettim.",
+    "Comodif’te mikroservisleri konteyner olarak çalıştırmak için Dockerfile dosyaları yazdım.",
+  kubernetes:
+    "Comodif’te servisleri Helm ve Argo CD ile Kubernetes’e dağıttım.",
+  helm: "Servislerin Kubernetes dağıtımlarında Helm kullandım.",
+  argocd: "Servisleri ekibin mevcut Argo CD akışlarıyla yayına aldım.",
   githubactions:
-    "CI/CD kontrollerini ve dağıtımı GitHub Actions ile otomatikleştirdim.",
-  prometheus: "Üretimde servis sağlığını ve Kafka gecikmesini izledim.",
+    "Ekibin GitHub Actions ile çalışan mevcut CI/CD süreçlerini iyileştirdim.",
+  prometheus:
+    "Servislerin durumunu ve Kafka tüketicilerinin ne kadar geride kaldığını izlemek için Prometheus kurdum.",
   grafana:
-    "Servis sağlığı ve Kafka gecikmesi için operasyon panoları ve uyarılar kurdum."
+    "Grafana’da servis sağlığını ve Kafka tüketicilerinin gecikmesini gösteren panolar hazırladım. Gecikme arttığında Slack’e bildirim gönderen uyarılar kurdum."
 };
 
 export const experiencesTr = [
   {
     company: "Comodif",
-    role: "Yazılım Mühendisi",
+    role: "Software Engineer (Java Backend)",
     period: "Eki 2023 — Şub 2026",
-    type: "Üretim sistemleri",
+    type: "Tam zamanlı",
     workplace: "Uzaktan · İstanbul ofisi",
     summary:
-      "Bağlantılı mobilite ürünlerinin backend sistemlerini geliştirdim ve üretim ortamında işlettim; ürün tarafındaki desteğimin odağında ACEP — AracımCepte yer aldı.",
-    highlights: [
-      "Asenkron paralel yükleme, katmanlı Redis/Caffeine önbellekleme ve hedefli PostgreSQL sorgu optimizasyonlarıyla kritik API'lerin p95 gecikmesini %50'den fazla azalttım.",
-      "Özel veri işleyicileri ve Cassandra depolaması dahil olmak üzere 60 binin üzerinde bağlantılı cihaz için Kafka telemetri akışları tasarladım.",
-      "Cassandra'daki telemetri verilerini ve PostgreSQL'deki işlemsel verileri, Liquibase şema sürümleme ile birlikte yönettim.",
-      "Kafka gecikmesi ve servis sağlığı için Prometheus/Grafana gözlemlenebilirliği ile Slack uyarıları kurdum.",
-      "Mikroservisleri Docker, Kubernetes, Helm, ArgoCD GitOps ve GitHub Actions CI/CD ile yayına aldım.",
-      "Gerçek zamanlı sorun aktarımını otomatikleştiren Slack entegreli bir mobil destek servisi geliştirdim."
-    ],
+      "AracımCepte için Java ve Spring Boot ile araç takip servisleri geliştirdim.",
+    context:
+      "Comodif platformuna 60 binden fazla cihaz kayıtlıydı. Araç verilerini Kafka’ya gönderen ve Kafka’dan okuyup Cassandra’ya kaydeden bileşenler yazdım.",
+    collaboration:
+      "Mobiqu’da soğuk zincir takibi ve sipariş demosu üzerinde çalıştım. İş ortaklarıyla teknik görüşmeleri tek başıma yürüttüm.",
+    caseStudy: {
+      title: "API performansı",
+      body: "PostgreSQL sorgularını iyileştirdim, bağımsız verileri paralel yükledim ve sık okunanları önbelleğe aldım. Aynı isteği tekrarlayıp yanıt süresinin kısaldığını loglardan ve Grafana’daki Prometheus metriklerinden doğruladım."
+    },
     products: [
       {
         id: "acep",
-        name: "ACEP — AracımCepte",
-        focus: "Ana odak · Backend desteği",
+        name: "AracımCepte",
+        focus: "Ana ürün",
         description:
-          "AracımCepte'nin bağlantılı araç deneyimi için backend geliştirme ve üretim desteğinin büyük bölümünü üstlendiğim ana ürün.",
+          "Araç takibini destekleyen servislerin geliştirilmesinde görev aldım.",
         url: "https://play.google.com/store/apps/details?id=com.comodif.mobihubnative&hl=en_US",
         primary: true,
         owner: "Comodif ürünü",
@@ -92,9 +93,9 @@ export const experiencesTr = [
       {
         id: "fiat",
         name: "Fiat Yol Arkadaşım",
-        focus: "Ürün katkısı · Backend desteği",
+        focus: "Backend desteği",
         description:
-          "Fiat'ın müşteri ürününün arkasındaki bağlantılı mobilite ekosistemine backend desteği sağladım.",
+          "Fiat’ın bağlantılı araç uygulamasına backend desteği verdim.",
         url: "https://play.google.com/store/apps/details?id=com.luteg.fiatconnectivity&hl=en_US",
         owner: "Tofaş ürünü · Comodif katkısı",
         source: "Resmî Google Play görselleri",
@@ -114,53 +115,19 @@ export const experiencesTr = [
   },
   {
     company: "Otoparcasan",
-    role: "Python Geliştiricisi",
+    role: "Python Developer",
     period: "Oca 2021 — May 2021",
-    type: "E-ticaret otomasyonu",
-    workplace: "Ofiste · Samsun",
     summary:
-      "Bir e-ticaret operasyonu için ürün, stok ve sipariş entegrasyonlarını otomatikleştirdim.",
-    highlights: [
-      "Python ile XML dönüştürme ve veri aktarım süreçleri geliştirdim.",
-      "SQL, Python ve Excel kullanarak operasyonel raporlar hazırladım.",
-      "Pazaryeri entegrasyonlarında ürün ve stok verilerinin işlenmesini iyileştirdim."
-    ]
+      "N11, GittiGidiyor ve Hepsiburada için ürün ve sipariş verilerini XML üzerinden aktardım. Stok ve satış raporlarını Python ile otomatikleştirdim."
   }
 ];
 
 export const visualProjectsTr = [
   {
-    id: "newdrive",
-    number: "01",
-    title: "NewDrive",
-    kicker: "Kişisel dosya çalışma alanı",
-    year: "2026",
-    image: "/images/projects/newdrive-login.jpg",
-    imageAlt:
-      "NewDrive güvenli kişisel dosya çalışma alanının sade turkuaz arayüzlü giriş ekranı",
-    description:
-      "Gizlilik, kurtarılabilirlik ve öngörülebilir işletim odağında geliştirilmiş, kendi sunucunda barındırılabilen kişisel bir dosya kasası. Klasörler, koleksiyonlar, önizlemeler, kotalar, yerel veya R2 depolama ve yeniden denenebilir silme kuyruğunu destekliyor.",
-    proof: "Mimari, dağıtım süreci ve hata senaryoları repoda belgelenmiştir.",
-    tags: [
-      "TypeScript",
-      "Express 5",
-      "Prisma",
-      "SQLite",
-      "Cloudflare R2",
-      "Argon2"
-    ],
-    links: [
-      {
-        label: "Repoyu görüntüle",
-        url: "https://github.com/FurkanBerkant/newdrive"
-      }
-    ]
-  },
-  {
     id: "reelshelf",
-    number: "02",
+    number: "01",
     title: "ReelShelf",
-    kicker: "Uçtan uca medya arşivi",
+    kicker: "Film ve kitap arşivi",
     year: "2026",
     image: "/images/projects/reelshelf-landing.jpg",
     video: "/images/projects/reelshelf-motion.mp4",
@@ -177,85 +144,131 @@ export const visualProjectsTr = [
       }
     ],
     description:
-      "Filmler ve kitaplar için sinematik bir kişisel arşiv. Güvenli Spring Boot API; kimlik, sahiplik ve haricî medya verilerini yönetirken modüler Vite frontend görsel deneyimi sunuyor.",
+      "İzlediğim filmleri ve okuduğum kitapları tek yerde takip etmek için geliştirdim.",
     proof:
-      "Frontend ve API ayrı repolarda; kimlik doğrulamalı bir REST sözleşmesiyle birbirine bağlı.",
-    tags: [
-      "Java 17",
-      "Spring Boot",
-      "PostgreSQL",
-      "JWT",
-      "Vite",
-      "Three.js",
-      "GSAP"
-    ],
+      "API, güncellenecek filmi oturumdaki kullanıcının arşivinde arıyor. Başkasına ait bir kayıt için 404 dönüyor.",
+    tags: ["Java 17", "Spring Boot", "PostgreSQL"],
     links: [
       {
-        label: "Frontend reposu",
-        url: "https://github.com/FurkanBerkant/reelshelf-frontend"
+        label: "Kayıt sahibi kontrolü",
+        url: "https://github.com/FurkanBerkant/reelShelf/blob/2c6022849ccbcd1a931e914531cdd54a9083c754/src/main/java/com/berkant/reelshelf/service/MovieService.java#L111-L125"
       },
       {
-        label: "Backend API reposu",
+        label: "Backend",
         url: "https://github.com/FurkanBerkant/reelShelf"
+      },
+      {
+        label: "Frontend",
+        url: "https://github.com/FurkanBerkant/reelshelf-frontend"
       }
-    ]
+    ],
+    short: "Kişisel film ve kitap arşivi için Spring Boot API."
+  },
+  {
+    id: "newdrive",
+    number: "04",
+    title: "NewDrive",
+    kicker: "Dosya yöneticisi",
+    year: "2026",
+    image: "/images/projects/newdrive-login.jpg",
+    imageAlt:
+      "NewDrive güvenli kişisel dosya çalışma alanının sade turkuaz arayüzlü giriş ekranı",
+    description:
+      "Dosyaları düzenlemek, önizlemek ve silinenleri geri almak için kişisel bir depolama alanı.",
+    proof:
+      "Dosya depodan silinene kadar kaydını SQLite’ta tutuyorum. Böylece başarısız işlemleri tekrar deneyebiliyorum.",
+    tags: ["TypeScript", "Express", "SQLite"],
+    links: [
+      {
+        label: "Silme ve hata yönetimi",
+        url: "https://github.com/FurkanBerkant/newdrive/blob/71cf3dfdce42671ca13876b27955d416043197e7/src/storage/file-purge-worker.ts#L40-L64"
+      },
+      {
+        label: "GitHub",
+        url: "https://github.com/FurkanBerkant/newdrive"
+      }
+    ],
+    short: "Kota ve yeniden deneme destekli kişisel dosya alanı."
   },
   {
     id: "tugrul",
-    number: "03",
+    number: "05",
     title: "Tuğrul Hukuk",
-    kicker: "Hukuk bürosu web sitesi",
+    kicker: "Hukuk bürosu sitesi",
     year: "2026",
     image: "/images/projects/tugrul-hukuk.jpg",
     imageAlt:
       "Tuğrul Hukuk ve Danışmanlık sitesinin lacivert ve altın tonlarındaki açılış bölümü",
     description:
-      "Bir hukuk bürosu için mevzuat hassasiyetini gözeten; editoryal içerik yapısını responsive navigasyon, 3D ayrıntılar ve yapılandırılmış arama metadatasıyla bir araya getiren web sitesi.",
+      "Samsun’daki Tuğrul Hukuk için büronun çalışma alanlarını tanıtan bir site hazırladım.",
     proof:
-      "Samsun merkezli bir hukuk bürosu için canlıda çalışıyor; responsive hizmet içerikleri, konum odaklı arama metadatası ve mevzuata duyarlı bir sunum içeriyor.",
-    tags: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Three.js",
-      "Framer Motion",
-      "SEO"
-    ],
+      "Yerel aramalar için büronun iletişim bilgilerini JSON-LD ile işaretledim.",
+    tags: ["Next.js", "TypeScript", "Framer Motion"],
     links: [
       {
-        label: "Canlı siteyi ziyaret et",
+        label: "Canlı site",
         url: "https://tugrulhukuk.av.tr/"
       },
       {
-        label: "Repoyu görüntüle",
+        label: "GitHub",
         url: "https://github.com/FurkanBerkant/tugrul-hukuk"
       }
-    ]
+    ],
+    short: "Samsun’da bir hukuk bürosu için Next.js ile geliştirilen site."
   }
 ];
 
 export const systemProjectsTr = [
   {
     id: "fund-search",
-    number: "04",
+    number: "02",
     title: "Fund Search",
-    type: "Arama altyapısı",
+    type: "Fon arama servisi",
+    year: "2025",
     description:
-      "Türk yatırım fonları için Excel'den veri alımı, PostgreSQL kalıcılığı ve toleranslı arama ile karşılaştırma sağlayan asenkron Elasticsearch indekslemesi içeren bir servis.",
-    flow: ["Excel", "Veri alımı", "PostgreSQL", "Elasticsearch"],
-    tags: ["Java 21", "Spring Boot", "Elasticsearch", "Apache POI"],
-    link: "https://github.com/FurkanBerkant/fund-search-service"
+      "Yatırım fonlarını kodla veya adla aramak için bir servis yazdım. Excel kayıtlarını PostgreSQL’e aktarıp arka planda Elasticsearch’te indeksledim.",
+    proof:
+      "Fon kodunu bilen biri tam eşleşme bekler. İsmi hatırlamaya çalışan biri ise yazım hatası yapabilir. Bu yüzden kod eşleşmesine daha yüksek ağırlık verdim ve ad alanında yaklaşık eşleşme kullandım.",
+    tags: [
+      "Java 21",
+      "Spring Boot",
+      "PostgreSQL",
+      "Elasticsearch",
+      "Apache POI",
+      "MapStruct"
+    ],
+    links: [
+      {
+        label: "Sorgu kodu",
+        url: "https://github.com/FurkanBerkant/fund-search-service/blob/b59373cce40a1b76204d1c0d44a5bc62e956ec91/src/main/java/com/oneriver/service/FundSearchService.java#L34-L63"
+      },
+      {
+        label: "Proje deposu",
+        url: "https://github.com/FurkanBerkant/fund-search-service"
+      }
+    ]
   },
   {
     id: "randevio",
-    number: "05",
+    number: "03",
     title: "Randevio",
-    type: "Modüler SaaS",
+    type: "Mimari deneme",
+    year: "2026",
     description:
-      "CRM, mağaza, hizmet sağlayıcılar, çalışanlar ve teklif süreçleri arasındaki modüler sınırları araştıran çok kiracılı bir randevu ve hizmet platformu.",
-    flow: ["Mağaza", "Modüller", "Olaylar", "MongoDB"],
-    tags: ["Spring Modulith", "MongoDB", "OAuth2", "Thymeleaf", "Tailwind"],
-    link: "https://github.com/FurkanBerkant/Modular-SaaS-Enterprise"
+      "Randevu ve faturalama modüllerinin birbiriyle nasıl haberleştiğini gösteren bir deneme.",
+    proof:
+      "Faturalama modülü randevu onayı olayını dinliyor. Böylece randevu kodu faturalama servisine bağımlı kalmıyor.",
+    tags: ["Java 21", "Spring Modulith", "MongoDB"],
+    links: [
+      {
+        label: "Olayın yayımlandığı kod",
+        url: "https://github.com/FurkanBerkant/Modular-SaaS-Enterprise/blob/920562f966095161b0978eba54eaaad92f8820fd/src/main/java/pro/turkninja/saas/appointment/AppointmentService.java#L17-L28"
+      },
+      {
+        label: "Proje deposu",
+        url: "https://github.com/FurkanBerkant/Modular-SaaS-Enterprise"
+      }
+    ]
   }
 ];
 
@@ -263,61 +276,34 @@ export const capabilitiesTr = [
   {
     id: "build",
     verb: "KUR",
-    title: "Servis temelleri",
-    description:
-      "Değişime, eşzamanlı çalışmaya ve öngörülebilir hata davranışına uygun üretim API'leri ve servis sınırları.",
+    title: "Servisler ve API’ler",
+    description: "Servisler ve API’ler",
     technologyIds: ["java", "spring", "python", "grpc"],
-    practices: [
-      "Bağlantılı mobilite API'leri",
-      "ReelShelf backend'i",
-      "Asenkron servis iş yükleri"
-    ]
+    practices: ["Araç servisleri", "ReelShelf", "XML entegrasyonu"]
   },
   {
     id: "move",
     verb: "AKTAR",
-    title: "Olay ve veri akışları",
-    description:
-      "Operasyonel veriyi işin bağlamını kaybetmeden alan, taşıyan ve kalıcı hâle getiren akışlar.",
-    technologyIds: [
-      "kafka",
-      "postgresql",
-      "cassandra",
-      "redis",
-      "sqlserver",
-      "liquibase"
-    ],
-    practices: [
-      "60K+ cihaz telemetrisi",
-      "%50+ p95 iyileşmesi",
-      "İşlemsel + telemetri verisi"
-    ]
+    title: "Olaylar ve depolama",
+    description: "Olaylar ve depolama",
+    technologyIds: ["kafka", "postgresql", "cassandra", "redis", "liquibase"],
+    practices: ["Araç telemetrisi", "Sorgu iyileştirme", "Önbellekleme"]
   },
   {
     id: "ship",
     verb: "YAYINLA",
-    title: "Bulut dağıtımı",
-    description:
-      "Konteyner derlemesinden küme durumuna uzanan tekrarlanabilir dağıtım; GitOps ile görünür kalan sistem niyeti.",
+    title: "Konteynerler ve CI/CD",
+    description: "Konteynerler ve CI/CD",
     technologyIds: ["docker", "kubernetes", "helm", "argocd", "githubactions"],
-    practices: [
-      "Üretim mikroservis yayınları",
-      "GitOps yönetimli kümeler",
-      "CI/CD otomasyonu"
-    ]
+    practices: ["Kubernetes dağıtımları", "GitOps", "CI/CD akışları"]
   },
   {
     id: "see",
     verb: "GÖZLE",
-    title: "Üretim sinyalleri",
-    description:
-      "Görünmeyen bir hatayı müdahale edilebilir bir mühendislik sinyaline dönüştüren metrikler, loglar ve uyarılar.",
+    title: "Metrikler ve uyarılar",
+    description: "Metrikler ve uyarılar",
     technologyIds: ["prometheus", "grafana"],
-    practices: [
-      "Kafka gecikme uyarıları",
-      "Servis sağlığı",
-      "Slack üzerinden sorun aktarımı"
-    ]
+    practices: ["Kafka gecikmesi", "Servis sağlığı", "Slack bildirimleri"]
   }
 ];
 

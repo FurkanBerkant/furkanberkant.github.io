@@ -22,7 +22,7 @@ export const engineeringFocus = [
   {
     value: "OPS",
     label: "Cloud-native delivery",
-    detail: "Docker, Kubernetes, Helm, ArgoCD and observability"
+    detail: "Docker, Kubernetes, Helm, Argo CD and observability"
   }
 ];
 
@@ -59,10 +59,6 @@ export const technologies = {
     name: "Redis",
     icon: "/icons/tech/redis.svg"
   },
-  sqlserver: {
-    name: "SQL Server",
-    icon: "/icons/tech/sqlserver.svg"
-  },
   liquibase: {
     name: "Liquibase",
     icon: "/icons/tech/liquibase.svg"
@@ -80,7 +76,7 @@ export const technologies = {
     icon: "/icons/tech/helm.svg"
   },
   argocd: {
-    name: "ArgoCD",
+    name: "Argo CD",
     icon: "/icons/tech/argocd.svg"
   },
   githubactions: {
@@ -98,55 +94,59 @@ export const technologies = {
 };
 
 export const technologyEvidence = {
-  java: "Built production backend services and the ReelShelf API with Java.",
+  java: "I built vehicle tracking services at Comodif. I used Java 17 for ReelShelf and Java 21 for Fund Search.",
   spring:
-    "Used across production microservices and ReelShelf's authenticated API.",
+    "I built REST APIs with Spring Boot at Comodif and used JPA and Hibernate for data access and transaction management.",
   python:
-    "Automated XML, stock and reporting workflows for an e-commerce operation.",
-  grpc: "Used in backend service communication alongside Java and Spring systems.",
-  kafka: "Architected telemetry pipelines serving 60K+ connected devices.",
+    "At Otoparcasan, I automated XML transfers for products and orders and replaced manual Excel reporting with Python scripts.",
+  grpc: "I used gRPC and Protobuf for communication between Java and Spring services.",
+  kafka:
+    "I built producers and consumers for Comodif’s existing vehicle telemetry pipeline.",
   postgresql:
-    "Optimised transactional queries as part of a 50%+ p95 latency reduction.",
-  cassandra: "Stored and operated high-volume connected-vehicle telemetry.",
+    "I optimized queries for a REST endpoint at Comodif. In ReelShelf, I stored film and book collections in PostgreSQL.",
+  cassandra:
+    "I wrote custom handlers to store vehicle data from Kafka in Cassandra.",
   redis:
-    "Combined Redis and Caffeine caching to cut critical API p95 latency by 50%+.",
-  sqlserver: "Used for operational data access and reporting-oriented work.",
-  liquibase:
-    "Versioned production schemas alongside transactional and telemetry stores.",
-  docker: "Containerised microservices for repeatable production delivery.",
-  kubernetes: "Operated and shipped microservices on Kubernetes.",
-  helm: "Packaged repeatable Kubernetes releases with Helm.",
-  argocd: "Managed production delivery through ArgoCD GitOps workflows.",
-  githubactions: "Automated CI/CD checks and delivery with GitHub Actions.",
-  prometheus: "Tracked service health and Kafka lag in production.",
+    "I cached frequently requested data with Redis and Caffeine to avoid repeated database reads in a REST endpoint.",
+  liquibase: "I used Liquibase to version database schema changes.",
+  docker:
+    "I wrote Dockerfiles to package Comodif’s microservices as container images.",
+  kubernetes:
+    "I deployed services to Kubernetes at Comodif using Helm and Argo CD.",
+  helm: "I used Helm to deploy services to Kubernetes.",
+  argocd: "I rolled out services using the team’s existing Argo CD workflows.",
+  githubactions:
+    "I improved the team’s existing CI/CD workflows in GitHub Actions.",
+  prometheus:
+    "I set up Prometheus to monitor service health and Kafka consumer lag.",
   grafana:
-    "Built operational views and alerts for service health and Kafka lag."
+    "I built Grafana dashboards for service health and Kafka consumer lag and configured Slack alerts for the team."
 };
 
 export const experiences = [
   {
     company: "Comodif",
-    role: "Software Engineer",
+    role: "Software Engineer (Java Backend)",
     period: "Oct 2023 — Feb 2026",
-    type: "Production systems",
+    type: "Full-time",
     workplace: "Remote · İstanbul office",
     summary:
-      "Built and operated connected-mobility backend systems, with most product-facing support centered on ACEP — AracımCepte.",
-    highlights: [
-      "Reduced critical API p95 latency by 50%+ through asynchronous parallel loading, tiered Redis/Caffeine caching and targeted PostgreSQL query optimisation.",
-      "Architected Kafka telemetry pipelines for 60K+ connected devices, including custom data handlers and Cassandra storage.",
-      "Managed Cassandra telemetry and PostgreSQL transactional data together, with Liquibase schema versioning.",
-      "Established Prometheus/Grafana observability and Slack alerts for Kafka lag and service health.",
-      "Delivered microservices with Docker, Kubernetes, Helm, ArgoCD GitOps and GitHub Actions CI/CD.",
-      "Built a Slack-integrated mobile support service to automate real-time issue escalation."
-    ],
+      "I built vehicle tracking services for AracımCepte with Java and Spring Boot.",
+    context:
+      "Over 60,000 devices were registered on Comodif’s platform. I wrote Kafka producers and consumers for the existing telemetry pipeline and stored vehicle data in Cassandra.",
+    collaboration:
+      "I built features for Mobiqu’s cold chain tracker, contributed to the order demo and handled the technical side of partner meetings on my own.",
+    caseStudy: {
+      title: "API performance",
+      body: "I loaded independent data in parallel, tuned PostgreSQL queries and cached frequent reads with Redis and Caffeine. I repeated the same request and confirmed shorter response times in the logs and Prometheus metrics in Grafana."
+    },
     products: [
       {
         id: "acep",
-        name: "ACEP — AracımCepte",
-        focus: "Primary focus · Backend support",
+        name: "AracımCepte",
+        focus: "Primary product",
         description:
-          "My main product focus at Comodif: backend development and production support for a connected-vehicle experience.",
+          "I worked on the backend services that support vehicle tracking.",
         url: "https://play.google.com/store/apps/details?id=com.comodif.mobihubnative&hl=en_US",
         primary: true,
         owner: "Product by Comodif",
@@ -166,9 +166,9 @@ export const experiences = [
       {
         id: "fiat",
         name: "Fiat Yol Arkadaşım",
-        focus: "Product contribution · Backend support",
+        focus: "Backend support",
         description:
-          "Contributed backend support within the connected-mobility ecosystem behind Fiat's customer product.",
+          "I supported backend services for Fiat’s connected vehicle app.",
         url: "https://play.google.com/store/apps/details?id=com.luteg.fiatconnectivity&hl=en_US",
         owner: "Product by Tofaş · Comodif contribution",
         source: "Official Google Play media",
@@ -190,52 +190,17 @@ export const experiences = [
     company: "Otoparcasan",
     role: "Python Developer",
     period: "Jan 2021 — May 2021",
-    type: "Commerce automation",
-    workplace: "On-site · Samsun",
     summary:
-      "Automated product, inventory and order integrations for an e-commerce operation.",
-    highlights: [
-      "Built XML transformation and data-transfer workflows with Python.",
-      "Produced operational reports with SQL, Python and Excel.",
-      "Improved product and stock data handling across marketplace integrations."
-    ]
+      "I built Python scripts to exchange product and order data via XML with N11, GittiGidiyor and Hepsiburada, and automated inventory and sales reports."
   }
 ];
 
 export const visualProjects = [
   {
-    id: "newdrive",
-    number: "01",
-    title: "NewDrive",
-    kicker: "Private file workspace",
-    year: "2026",
-    image: "/images/projects/newdrive-login.jpg",
-    imageAlt:
-      "NewDrive secure personal file workspace login screen in a clean teal interface",
-    description:
-      "A self-hosted personal file vault built around privacy, recoverability and predictable operations. It supports folders, collections, previews, quotas, local or R2 storage and a retryable deletion queue.",
-    proof:
-      "Architecture, deployment and failure modes are documented in the repo.",
-    tags: [
-      "TypeScript",
-      "Express 5",
-      "Prisma",
-      "SQLite",
-      "Cloudflare R2",
-      "Argon2"
-    ],
-    links: [
-      {
-        label: "View repository",
-        url: "https://github.com/FurkanBerkant/newdrive"
-      }
-    ]
-  },
-  {
     id: "reelshelf",
-    number: "02",
+    number: "01",
     title: "ReelShelf",
-    kicker: "Full-stack media archive",
+    kicker: "Film & book archive",
     year: "2026",
     image: "/images/projects/reelshelf-landing.jpg",
     video: "/images/projects/reelshelf-motion.mp4",
@@ -252,84 +217,130 @@ export const visualProjects = [
       }
     ],
     description:
-      "A cinematic personal archive for films and books. A secure Spring Boot API handles identity, ownership and external media data while a modular Vite frontend delivers the visual experience.",
+      "I built ReelShelf to keep track of the films I watch and the books I read.",
     proof:
-      "Separate frontend and API repositories, connected through an authenticated REST contract.",
-    tags: [
-      "Java 17",
-      "Spring Boot",
-      "PostgreSQL",
-      "JWT",
-      "Vite",
-      "Three.js",
-      "GSAP"
-    ],
+      "The API looks up a film in the signed-in user’s library and returns 404 for entries owned by someone else.",
+    tags: ["Java 17", "Spring Boot", "PostgreSQL"],
     links: [
+      {
+        label: "Ownership check",
+        url: "https://github.com/FurkanBerkant/reelShelf/blob/2c6022849ccbcd1a931e914531cdd54a9083c754/src/main/java/com/berkant/reelshelf/service/MovieService.java#L111-L125"
+      },
+      {
+        label: "Backend",
+        url: "https://github.com/FurkanBerkant/reelShelf"
+      },
       {
         label: "Frontend",
         url: "https://github.com/FurkanBerkant/reelshelf-frontend"
+      }
+    ],
+    short: "A Spring Boot API for private film and book collections."
+  },
+  {
+    id: "newdrive",
+    number: "04",
+    title: "NewDrive",
+    kicker: "File manager",
+    year: "2026",
+    image: "/images/projects/newdrive-login.jpg",
+    imageAlt:
+      "NewDrive secure personal file workspace login screen in a clean teal interface",
+    description:
+      "A personal drive for organising, previewing and restoring files.",
+    proof:
+      "I keep the SQLite record until storage confirms deletion so a failed attempt can be retried.",
+    tags: ["TypeScript", "Express", "SQLite"],
+    links: [
+      {
+        label: "Deletion and error handling",
+        url: "https://github.com/FurkanBerkant/newdrive/blob/71cf3dfdce42671ca13876b27955d416043197e7/src/storage/file-purge-worker.ts#L40-L64"
       },
       {
-        label: "Backend API",
-        url: "https://github.com/FurkanBerkant/reelShelf"
+        label: "GitHub",
+        url: "https://github.com/FurkanBerkant/newdrive"
       }
-    ]
+    ],
+    short: "Personal storage with quotas and retryable file cleanup."
   },
   {
     id: "tugrul",
-    number: "03",
+    number: "05",
     title: "Tuğrul Hukuk",
-    kicker: "Legal practice website",
+    kicker: "Law firm website",
     year: "2026",
     image: "/images/projects/tugrul-hukuk.jpg",
     imageAlt: "Tuğrul Hukuk and Consultancy website hero in navy and gold",
     description:
-      "A compliance-conscious website for a legal practice, combining an editorial content structure, responsive navigation, 3D details and structured search metadata.",
+      "I built a website for a law firm in Samsun to introduce its practice areas.",
     proof:
-      "Live in production for a Samsun-based legal practice, with responsive service content, location-aware search metadata and a compliance-conscious presentation.",
-    tags: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Three.js",
-      "Framer Motion",
-      "SEO"
-    ],
+      "I added the firm’s contact information as JSON-LD for local search.",
+    tags: ["Next.js", "TypeScript", "Framer Motion"],
     links: [
       {
-        label: "Visit live site",
+        label: "Live site",
         url: "https://tugrulhukuk.av.tr/"
       },
       {
-        label: "View repository",
+        label: "GitHub",
         url: "https://github.com/FurkanBerkant/tugrul-hukuk"
       }
-    ]
+    ],
+    short: "A responsive Next.js website for a law firm in Samsun."
   }
 ];
 
 export const systemProjects = [
   {
     id: "fund-search",
-    number: "04",
+    number: "02",
     title: "Fund Search",
-    type: "Search infrastructure",
+    type: "Fund search API",
+    year: "2025",
     description:
-      "A Turkish investment-fund service with Excel ingestion, PostgreSQL persistence and asynchronous Elasticsearch indexing for fuzzy discovery and comparison.",
-    flow: ["Excel", "Ingestion", "PostgreSQL", "Elasticsearch"],
-    tags: ["Java 21", "Spring Boot", "Elasticsearch", "Apache POI"],
-    link: "https://github.com/FurkanBerkant/fund-search-service"
+      "I built an API to find investment funds by code or name. I imported Excel records into PostgreSQL and indexed them in Elasticsearch in the background.",
+    proof:
+      "If you know the fund code, you want an exact match. If you only remember its name, a typo is easy to make. I gave exact code matches more weight and enabled fuzzy matching on names.",
+    tags: [
+      "Java 21",
+      "Spring Boot",
+      "PostgreSQL",
+      "Elasticsearch",
+      "Apache POI",
+      "MapStruct"
+    ],
+    links: [
+      {
+        label: "Search query",
+        url: "https://github.com/FurkanBerkant/fund-search-service/blob/b59373cce40a1b76204d1c0d44a5bc62e956ec91/src/main/java/com/oneriver/service/FundSearchService.java#L34-L63"
+      },
+      {
+        label: "Repository",
+        url: "https://github.com/FurkanBerkant/fund-search-service"
+      }
+    ]
   },
   {
     id: "randevio",
-    number: "05",
+    number: "03",
     title: "Randevio",
-    type: "Modular SaaS",
+    type: "Architecture study",
+    year: "2026",
     description:
-      "A multi-tenant appointment and service platform exploring modular boundaries across CRM, storefront, providers, employees and offer workflows.",
-    flow: ["Storefront", "Modules", "Events", "MongoDB"],
-    tags: ["Spring Modulith", "MongoDB", "OAuth2", "Thymeleaf", "Tailwind"],
-    link: "https://github.com/FurkanBerkant/Modular-SaaS-Enterprise"
+      "An experiment in how appointments and billing can communicate within one application.",
+    proof:
+      "Billing listens for an appointment approval event, keeping the appointment module independent of the billing service.",
+    tags: ["Java 21", "Spring Modulith", "MongoDB"],
+    links: [
+      {
+        label: "Event publisher",
+        url: "https://github.com/FurkanBerkant/Modular-SaaS-Enterprise/blob/920562f966095161b0978eba54eaaad92f8820fd/src/main/java/pro/turkninja/saas/appointment/AppointmentService.java#L17-L28"
+      },
+      {
+        label: "Repository",
+        url: "https://github.com/FurkanBerkant/Modular-SaaS-Enterprise"
+      }
+    ]
   }
 ];
 
@@ -337,57 +348,34 @@ export const capabilities = [
   {
     id: "build",
     verb: "BUILD",
-    title: "Service foundations",
-    description:
-      "Production APIs and service boundaries built for change, concurrency and predictable failure.",
+    title: "Services & APIs",
+    description: "Services & APIs",
     technologyIds: ["java", "spring", "python", "grpc"],
-    practices: [
-      "Connected-mobility APIs",
-      "ReelShelf backend",
-      "Async service workloads"
-    ]
+    practices: ["Vehicle APIs", "ReelShelf", "XML integration"]
   },
   {
     id: "move",
     verb: "MOVE",
-    title: "Events & data planes",
-    description:
-      "The paths that ingest, move and persist operational data without losing the shape of the business.",
-    technologyIds: [
-      "kafka",
-      "postgresql",
-      "cassandra",
-      "redis",
-      "sqlserver",
-      "liquibase"
-    ],
-    practices: [
-      "60K+ device telemetry",
-      "50%+ p95 reduction",
-      "Transactional + telemetry storage"
-    ]
+    title: "Events & storage",
+    description: "Events & storage",
+    technologyIds: ["kafka", "postgresql", "cassandra", "redis", "liquibase"],
+    practices: ["Vehicle telemetry", "Query tuning", "Caching"]
   },
   {
     id: "ship",
     verb: "SHIP",
-    title: "Cloud delivery",
-    description:
-      "Repeatable delivery from container build to cluster state, with GitOps keeping intent visible.",
+    title: "Containers & CI/CD",
+    description: "Containers & CI/CD",
     technologyIds: ["docker", "kubernetes", "helm", "argocd", "githubactions"],
-    practices: [
-      "Production microservice releases",
-      "GitOps-managed clusters",
-      "CI/CD automation"
-    ]
+    practices: ["Kubernetes releases", "GitOps", "CI/CD workflows"]
   },
   {
     id: "see",
     verb: "SEE",
-    title: "Production signals",
-    description:
-      "Metrics, logs and alerts that turn an invisible failure into an actionable engineering signal.",
+    title: "Metrics & alerts",
+    description: "Metrics & alerts",
     technologyIds: ["prometheus", "grafana"],
-    practices: ["Kafka lag alerts", "Service health", "Slack escalation"]
+    practices: ["Kafka lag alerts", "Service health", "Slack notifications"]
   }
 ];
 

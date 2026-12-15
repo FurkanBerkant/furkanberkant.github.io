@@ -1,12 +1,15 @@
+import {isLocalPreview} from "./previewMode";
 import React from "react";
-import {BrowserRouter} from "react-router-dom";
+import {BrowserRouter, HashRouter} from "react-router-dom";
 import Portfolio2026 from "./Portfolio2026";
+
+const Router = isLocalPreview ? HashRouter : BrowserRouter;
 
 function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <Portfolio2026 />
-    </BrowserRouter>
+    </Router>
   );
 }
 

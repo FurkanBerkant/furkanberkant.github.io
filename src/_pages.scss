@@ -1,0 +1,143 @@
+// The home route contains only the opening. Let short screens grow for legibility.
+:root {
+  --bar: 81px;
+}
+@media (max-width: 1200px) {
+  :root {
+    --bar: 73px;
+  }
+}
+@media (max-width: 880px) {
+  :root {
+    --bar: 67px;
+  }
+}
+// A dedicated URL per project and per employer. No horizontal carousel.
+.route-page {
+  padding-block: clamp(36px, 5.5svh, 72px) 42px;
+}
+.route-page > header {
+  margin-bottom: clamp(25px, 4svh, 55px);
+}
+.route-page > header h1 {
+  font-size: clamp(44px, 5.85vw, 87px);
+  margin: 12px 0 14px -0.045em;
+}
+.projects-page,
+.experience-page {
+  > header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    column-gap: 24px;
+  }
+  > header nav {
+    grid-area: 1/2/3/3;
+    align-self: end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px clamp(16px, 2.15vw, 36px);
+    margin: 0 0 13px;
+    a {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      position: relative;
+      padding-block: 12px;
+      letter-spacing: -0.028em;
+      font-weight: 480;
+      color: var(--text);
+      font-size: 16px;
+      span {
+        font: 11px var(--mono);
+        color: var(--muted);
+      }
+      &:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        inset-inline: 0;
+        height: 1.5px;
+        background: var(--accent);
+        transform-origin: left;
+        transform: scaleX(0);
+        transition: transform 0.33s var(--smooth);
+      }
+      &:hover,
+      &[aria-current] {
+        color: var(--ink);
+        span {
+          color: var(--accent);
+        }
+        &:after {
+          transform: scaleX(1);
+        }
+      }
+    }
+  }
+}
+.project-chapter,
+.chronicle-entry {
+  animation: enter-page 0.42s var(--smooth) backwards;
+}
+.project-chapter {
+  padding: 34px 0 40px;
+}
+.chronicle-entry__record {
+  min-width: 0;
+}
+.product-context__copy strong {
+  font-size: clamp(17px, 1.4vw, 20px);
+}
+.page-footer {
+  min-height: 68px;
+}
+@media (max-width: 980px) {
+  .projects-page,
+  .experience-page {
+    > header {
+      display: block;
+    }
+    > header nav {
+      margin-top: 10px;
+      gap: 5px 18px;
+      a {
+        font-size: 14px;
+        gap: 4px;
+      }
+    }
+  }
+}
+@media (max-width: 720px) {
+  .route-page > header h1 {
+    font-size: clamp(38px, 10.6vw, 62px);
+  }
+  .route-page {
+    padding: 34px 0;
+  }
+  .projects-page,
+  .experience-page {
+    > header nav {
+      gap: 4px 14px;
+      a {
+        font-size: 14px;
+        span {
+          font-size: 10px;
+        }
+      }
+    }
+  }
+}
+@media (max-width: 415px) {
+  .projects-page > header nav a span {
+    display: none;
+  }
+}
+@media (max-width: 355px) {
+  .projects-page > header nav {
+    gap: 5px 10px;
+    a {
+      font-size: 13px;
+    }
+  }
+}
