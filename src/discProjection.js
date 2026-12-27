@@ -14,8 +14,9 @@ export function approach(now, goal, seconds) {
 export function makeProjector(root, still) {
   const light = window.innerWidth <= 720;
   const saveData = navigator.connection?.saveData;
-  const limit = light ? 6 : 13;
-  const parallel = light ? 2 : 4;
+  const limit = light ? 16 : 44;
+  const parallel = light ? 3 : 6;
+  const isKeyframe = i => i % 40 === 0;
 
   const film = root.querySelector(".film");
   const surface = document.createElement("canvas");
@@ -28,6 +29,7 @@ export function makeProjector(root, still) {
     shown = -1,
     dir = 1,
     closed = false,
+    lastSolid = "",
     queue = [];
   const display = () => {
     if (closed) return;
@@ -41,14 +43,18 @@ export function makeProjector(root, still) {
     if (best && !ctx) film.replaceChildren(ready.get(best));
     if (best && ctx) {
       const image = ready.get(best);
-      if (surface.width !== image.naturalWidth) {
+      if (image.naturalWidth > surface.width) {
         surface.width = image.naturalWidth;
         surface.height = image.naturalHeight;
       }
       ctx.globalCompositeOperation = "copy";
-      ctx.drawImage(image, 0, 0);
+      ctx.drawImage(image, 0, 0, surface.width, surface.height);
     }
-    root.style.setProperty("--solid", Math.min(1, best / 3));
+    const solid = String(Math.min(1, best / 3));
+    if (solid !== lastSolid) {
+      root.style.setProperty("--solid", solid);
+      lastSolid = solid;
+    }
     film.dataset.frame = String(best);
     shown = best;
   };
@@ -70,9 +76,11 @@ export function makeProjector(root, still) {
         for (const k of ready.keys())
           if (
             k !== shown &&
+            !isKeyframe(k) &&
             (far < 0 || Math.abs(k - wanted) > Math.abs(far - wanted))
           )
             far = k;
+        if (far < 0) break;
         ready.delete(far);
       }
       fill();

@@ -76,7 +76,11 @@
           (1 - var(--cover-pose, 1))
       );
       margin: 0;
-      left: calc((50% - var(--wheel) * 0.5) * var(--cover-pose, 1));
+      left: 0;
+      transform: translateX(
+        calc((50% - var(--wheel) * 0.5) * var(--cover-pose, 1))
+      );
+      will-change: transform;
     }
     .plate-tag {
       display: none;
@@ -121,8 +125,9 @@
           width: 5px;
           height: 5px;
           border-radius: 50%;
-          background: #ffe1a7;
-          box-shadow: 0 0 0 2px #042e28aa, 0 0 12px rgba(var(--color), 0.9);
+          background: var(--accent);
+          box-shadow: 0 0 0 2px color-mix(in srgb, var(--page) 80%, transparent),
+            0 0 10px rgba(var(--color), 0.45);
         }
         &:is(:hover, :focus-visible, :active):before {
           opacity: 1;

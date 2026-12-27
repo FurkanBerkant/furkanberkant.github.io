@@ -93,7 +93,7 @@
         0 0 0 1px #ffe1a1, 0 0 4cqw #64e9c77a, 0 0.65cqw 0 #051c1a;
     }
     &:focus-visible {
-      outline: 2px solid #fff;
+      outline: 2px solid var(--ink);
       outline-offset: 3px;
     }
   }

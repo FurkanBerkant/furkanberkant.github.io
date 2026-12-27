@@ -117,6 +117,14 @@ export default function DiscTour({
     let request = 0;
     let last = -1;
     const titles = frame.querySelectorAll(".chapter-cue");
+    const prevVars = Object.create(null);
+    const setVar = (key, value) => {
+      const next =
+        typeof value === "number" ? value.toFixed(4).replace(/\.?0+$/, "") : value;
+      if (prevVars[key] === next) return;
+      prevVars[key] = next;
+      frame.style.setProperty(key, next);
+    };
     const update = (time = performance.now()) => {
       request = 0;
       const step = rail.current.firstElementChild.offsetHeight;
@@ -132,9 +140,15 @@ export default function DiscTour({
           "--turn",
           "--docked",
           "--flare",
-          "--wine"
-        ])
+          "--wine",
+          "--dolly",
+          "--edge",
+          "--rise",
+          "--progress"
+        ]) {
+          delete prevVars[key];
           frame.style.removeProperty(key);
+        }
         titles.forEach(title => (title.style.visibility = "hidden"));
         geometry.draw(0);
         return;
@@ -161,10 +175,7 @@ export default function DiscTour({
       const position = reducedMotion ? nearest : cursor;
       geometry.draw(position);
       const drift = position - nearest;
-      frame.style.setProperty(
-        "--docked",
-        Math.max(0, Math.min(1, (position - 2.933) * 15))
-      );
+      setVar("--docked", Math.max(0, Math.min(1, (position - 2.933) * 15)));
       const pulse = Math.sin(Math.PI * position) ** 2;
       const reveal = Math.min(1, Math.abs(drift) * 2.46);
       // The incoming title crosses the outgoing one while the camera turns.
@@ -174,42 +185,34 @@ export default function DiscTour({
         const to = Math.max(0, Math.min(1, (0.52 - distance) / 0.26));
         const ease = from * from * (3 - 2 * from);
         const exit = to * to * (3 - 2 * to);
-        node.style.opacity = String(ease * exit);
-        node.style.transform =
+        const opacity = String(ease * exit);
+        if (node.style.opacity !== opacity) node.style.opacity = opacity;
+        const transform =
           "translateY(" +
-          ((1 - ease) * (index === 0 ? 46 : 123) - (1 - exit) * 123) +
+          ((1 - ease) * (index === 0 ? 46 : 123) - (1 - exit) * 123).toFixed(2) +
           "%)";
-        node.style.visibility = from * to === 0 ? "hidden" : "visible";
+        if (node.style.transform !== transform) node.style.transform = transform;
+        const visibility = from * to === 0 ? "hidden" : "visible";
+        if (node.style.visibility !== visibility)
+          node.style.visibility = visibility;
       });
-      frame.style.setProperty(
-        "--home-visible",
-        Math.max(0, 1 - position * 3.1)
-      );
+      setVar("--home-visible", Math.max(0, 1 - position * 3.1));
 
       // Complete the move to the centred camera before React swaps the text.
       const travel = Math.max(0, Math.min(1, (position - 0.06) / 0.43));
-      frame.style.setProperty(
-        "--cover-pose",
-        1 - travel * travel * (3 - 2 * travel)
-      );
-      frame.style.setProperty("--dolly", 1 + pulse * 0.135);
-      frame.style.setProperty("--flare", pulse);
-      frame.style.setProperty(
-        "--wine",
-        Math.max(0, 1 - Math.abs(position - 2) * 1.5)
-      );
-      frame.style.setProperty("--edge", 100 * reveal + "%");
-      frame.style.setProperty(
+      setVar("--cover-pose", 1 - travel * travel * (3 - 2 * travel));
+      setVar("--dolly", 1 + pulse * 0.135);
+      setVar("--flare", pulse);
+      setVar("--wine", Math.max(0, 1 - Math.abs(position - 2) * 1.5));
+      setVar("--edge", (100 * reveal).toFixed(2) + "%");
+      setVar(
         "--rise",
-        (drift < 0 ? 1 : -1) * reveal * 42 + "px"
+        ((drift < 0 ? 1 : -1) * reveal * 42).toFixed(2) + "px"
       );
-      frame.style.setProperty(
-        "--text-alpha",
-        Math.max(0, 1 - Math.pow(reveal, 2))
-      );
-      frame.style.setProperty("--drift", -42 * drift + "px");
-      frame.style.setProperty("--turn", -position * 70 + "deg");
-      frame.style.setProperty("--progress", position / 3);
+      setVar("--text-alpha", Math.max(0, 1 - Math.pow(reveal, 2)));
+      setVar("--drift", (-42 * drift).toFixed(2) + "px");
+      setVar("--turn", (-position * 70).toFixed(2) + "deg");
+      setVar("--progress", position / 3);
       if (nearest !== last) {
         setPage(nearest);
         last = nearest;

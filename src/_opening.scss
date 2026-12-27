@@ -56,6 +56,34 @@
     --finish: #116658;
     --tint: 32, 147, 113;
     --color: 20, 105, 96;
+    .dial {
+      opacity: 0.22;
+    }
+    .front .assembly:before {
+      background: radial-gradient(
+        ellipse at 52% 48%,
+        rgba(var(--tint), 0.06),
+        rgba(var(--tint), 0.015) 38%,
+        transparent 66%
+      );
+    }
+    .plates:before {
+      inset: 69% 4% -11%;
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(10, 32, 28, 0.22) 0%,
+        rgba(10, 32, 28, 0.1) 42%,
+        transparent 72%
+      );
+    }
+    .plates:after {
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(var(--tint), 0.09) 0%,
+        rgba(var(--tint), 0.025) 45%,
+        transparent 72%
+      );
+    }
   }
   &[data-theme="light"] {
     --finish: #994716;
@@ -318,14 +346,22 @@
     border-radius: 50%;
   }
   &:before {
-    inset: 77% 13% -2%;
-    background: #000b;
-    filter: blur(25px);
+    inset: 69% 4% -11%;
+    background: radial-gradient(
+      ellipse at 50% 50%,
+      rgba(0, 0, 0, 0.52) 0%,
+      rgba(0, 0, 0, 0.24) 40%,
+      transparent 70%
+    );
   }
   &:after {
-    inset: 36% 7% 25%;
-    background: rgba(var(--tint), 0.21);
-    filter: blur(42px);
+    inset: 23% -7% 12%;
+    background: radial-gradient(
+      ellipse at 50% 50%,
+      rgba(var(--tint), 0.16) 0%,
+      rgba(var(--tint), 0.05) 45%,
+      transparent 72%
+    );
   }
 }
 .slab {
